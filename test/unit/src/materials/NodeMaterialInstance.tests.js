@@ -1,4 +1,5 @@
 import NodeMaterial from '../../../../src/materials/nodes/NodeMaterial.js';
+import MeshBasicNodeMaterial from '../../../../src/materials/nodes/MeshBasicNodeMaterial.js';
 import { Material } from '../../../../src/materials/Material.js';
 import NodeMaterialInstance from '../../../../src/materials/nodes/NodeMaterialInstance.js';
 import NodeLibrary from '../../../../src/renderers/common/nodes/NodeLibrary.js';
@@ -35,6 +36,23 @@ export default QUnit.module( 'Materials', () => {
 			a.myColor = new Color( 1, 0, 0 );
 			assert.strictEqual( a.customProgramCacheKey(), key );
 			assert.strictEqual( b.myColor, undefined, 'Instance properties are independent' );
+
+		} );
+
+		QUnit.test( 'independent mutable properties', ( assert ) => {
+
+			const base = new MeshBasicNodeMaterial();
+			base.color.setRGB( 1, 1, 1 );
+			const a = new NodeMaterialInstance( base );
+			const b = new NodeMaterialInstance( base );
+
+			assert.notStrictEqual( a.color, base.color );
+			assert.notStrictEqual( a.color, b.color );
+			assert.deepEqual( a.color, new Color( 1, 1, 1 ) );
+
+			a.color.setRGB( 1, 0, 0 );
+			assert.deepEqual( base.color, new Color( 1, 1, 1 ), 'Changing an instance does not change the node material' );
+			assert.deepEqual( b.color, new Color( 1, 1, 1 ), 'Changing an instance does not change other instances' );
 
 		} );
 
@@ -121,7 +139,10 @@ export default QUnit.module( 'Materials', () => {
 			assert.notStrictEqual( clone.id, material.id );
 			assert.notStrictEqual( clone.uuid, material.uuid );
 			assert.strictEqual( clone.customProgramCacheKey(), material.customProgramCacheKey() );
-			assert.strictEqual( clone.myColor, material.myColor, 'Object values are shared' );
+			assert.notStrictEqual( clone.myColor, material.myColor, 'Object values are cloned' );
+
+			clone.myColor.setRGB( 0, 1, 0 );
+			assert.deepEqual( material.myColor, new Color( 1, 0, 0 ), 'Changing a clone does not change the source' );
 
 		} );
 

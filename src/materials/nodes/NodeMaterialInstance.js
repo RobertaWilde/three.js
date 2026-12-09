@@ -7,9 +7,9 @@ import { Material } from '../Material.js';
  * the shared node graph with `materialReference( name, type )`. Node properties such as
  * `colorNode` are read-only and always read from the node material.
  *
- * Object values such as `color` are shared with the node material (and thus with other
- * instances) on construction, so assign a new object instead of mutating the existing one,
- * e.g. `material.color = new Color( 1, 0, 0 )` instead of `material.color.set( 1, 0, 0 )`.
+ * Object values such as `color` are copied on construction, so instances can mutate them
+ * without affecting the node material or other instances, e.g.
+ * `material.color.set( 1, 0, 0 )`. Textures remain shared.
  *
  * ```js
  * const nodeMaterial = new MeshBasicNodeMaterial();
@@ -105,7 +105,7 @@ class NodeMaterialInstance extends Material {
 
 	/**
 	 * Copies the values of the given node material instance to this instance.
-	 * Object values such as colors are shared with the source, except in `userData`.
+	 * Object values such as colors are cloned, so changes do not propagate to the source.
 	 * Unlike {@link Material#copy}, `userData` is not copied via JSON: its first level
 	 * values are cloned when possible, so types such as colors are preserved. Textures
 	 * remain shared.
@@ -164,11 +164,19 @@ function cloneUserData( userData ) {
 
 		const value = userData[ key ];
 
-		result[ key ] = value?.clone !== undefined && value.isTexture !== true ? value.clone() : value;
+		result[ key ] = cloneValue( value );
 
 	}
 
 	return result;
+
+}
+
+// Clones mutable material values while sharing textures and other identity-based resources.
+
+function cloneValue( value ) {
+
+	return value?.clone !== undefined && value.isTexture !== true ? value.clone() : value;
 
 }
 
@@ -178,7 +186,11 @@ function copyProperties( target, source ) {
 
 	for ( const property of Object.keys( source ) ) {
 
-		if ( property === 'uuid' || property === 'version' || property === '_listeners' ) continue;
+		if ( property === 'uuid' || property === 'version' || property === '_listeners' || property === 'nodeMaterial' ) {
+
+			continue;
+
+		}
 
 		if ( property.endsWith( 'Node' ) ) {
 
@@ -186,7 +198,7 @@ function copyProperties( target, source ) {
 
 		} else {
 
-			target[ property ] = source[ property ];
+			target[ property ] = cloneValue( source[ property ] );
 
 		}
 
