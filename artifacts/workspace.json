@@ -1,0 +1,17 @@
+{
+  "root": "/home/dev/feedback/uid74601",
+  "B": "/home/dev/feedback/uid74601",
+  "sha": "d248abce016338a9603fe7da57db0b4a28681433",
+  "wslDistro": "Ubuntu-26.04",
+  "source": {
+    "owner": "mrdoob",
+    "repo": "three.js",
+    "sha": "d248abce016338a9603fe7da57db0b4a28681433"
+  },
+  "fork": {
+    "owner": "RobertaWilde",
+    "repo": "three.js",
+    "cloneUrl": "https://github.com/RobertaWilde/three.js.git"
+  },
+  "at": "2026-12-09T15:05:16.874Z"
+}

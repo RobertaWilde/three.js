@@ -278,6 +278,7 @@ export * as ColorUtils from './utils/ColorUtils.js';
 export * as GeometryCompressionUtils from './utils/GeometryCompressionUtils.js';
 export * as GeometryUtils from './utils/GeometryUtils.js';
 export * from './utils/LDrawUtils.js';
+export * from './utils/OutlineGeometryGenerator.js';
 export * from './utils/SceneOptimizer.js';
 export * as SceneUtils from './utils/SceneUtils.js';
 export * from './utils/ShadowMapViewer.js';
