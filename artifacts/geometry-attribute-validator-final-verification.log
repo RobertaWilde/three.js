@@ -1,0 +1,43 @@
+== date ==
+2026-12-10T01:38:01Z
+== git diff check ==
+OK
+== syntax ==
+OK src/loaders/GeometryAttributeValidator.js
+OK src/loaders/BufferGeometryLoader.js
+OK src/Three.Core.js
+OK test/unit/three.source.unit.js
+OK test/unit/src/loaders/GeometryAttributeValidator.tests.js
+OK test/benchmarks/geometry-attribute-validator.js
+OK test/benchmarks/geometry-attribute-validator.concurrent.js
+OK test/benchmarks/geometry-attribute-validator.worker.js
+OK package.json
+== qunit callback shim ==
+PASS GeometryAttributeValidator > classifies complete, missing normal, missing UV, and length mismatch (26 assertions)
+PASS GeometryAttributeValidator > supports reusable validator instances and throwing assertions (7 assertions)
+PASS GeometryAttributeValidator > supports loading policies and synchronous issue observers (11 assertions)
+PASS GeometryAttributeValidator > validates packed interleaved attributes without copying data (7 assertions)
+PASS GeometryAttributeValidator > does not crash on forged or hostile descriptors (85 assertions)
+PASS GeometryAttributeValidator > checks very large vertex counts using metadata only (3 assertions)
+PASS GeometryAttributeValidator > BufferGeometryLoader can opt into strict validation while preserving default parsing (8 assertions)
+PASS GeometryAttributeValidator > BufferGeometryLoader load reports rejected geometry through error observers (4 assertions)
+
+8/8 QUnit-style tests passed
+== loader async error path ==
+onError type: GeometryAttributeValidationError
+is validation error: true
+status: missing-normal
+manager itemError urls: 1 true
+LOADER_ERROR_PATH_PASS
+== performance gate (loading parse boundary) ==
+geometry_vertices=50000
+parse_iterations=100
+legacy_parse_median_ms=1.652
+validated_parse_median_ms=1.671
+parse_overhead_ratio=1.0111
+metadata_check_1m_vertices_median_ns=1145.5
+ratio_gate=1.10 result=PASS
+== concurrency workers ==
+{"workerCount":4,"iterationsPerWorker":20000,"vertexCount":200000,"sharedArrayBuffer":true,"totalChecks":80000,"elapsedMs":58.69,"result":"PASS"}
+== forged descriptor fuzz ==
+{"iterations":30000,"result":"PASS","note":"random forged descriptors never escaped validation"}

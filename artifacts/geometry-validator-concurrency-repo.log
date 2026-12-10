@@ -1,0 +1,1 @@
+{"workerCount":4,"iterationsPerWorker":20000,"vertexCount":200000,"sharedArrayBuffer":true,"totalChecks":80000,"elapsedMs":50.16,"result":"PASS"}

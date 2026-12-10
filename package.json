@@ -69,7 +69,9 @@
     "test-e2e-webgpu": "node test/e2e/puppeteer.js --webgpu",
     "test-treeshake": "rollup -c test/rollup.treeshake.config.js",
     "make-screenshot": "node test/e2e/puppeteer.js --make",
-    "make-tsl-reference": "node test/unit/tsl/make.js"
+    "make-tsl-reference": "node test/unit/tsl/make.js",
+    "benchmark-geometry-validator": "node test/benchmarks/geometry-attribute-validator.js",
+    "benchmark-geometry-validator-concurrent": "node test/benchmarks/geometry-attribute-validator.concurrent.js"
   },
   "keywords": [
     "three",

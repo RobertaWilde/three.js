@@ -1,0 +1,10 @@
+PASS GeometryAttributeValidator > classifies complete, missing normal, missing UV, and length mismatch (26 assertions)
+PASS GeometryAttributeValidator > supports reusable validator instances and throwing assertions (7 assertions)
+PASS GeometryAttributeValidator > supports loading policies and synchronous issue observers (11 assertions)
+PASS GeometryAttributeValidator > validates packed interleaved attributes without copying data (7 assertions)
+PASS GeometryAttributeValidator > does not crash on forged or hostile descriptors (85 assertions)
+PASS GeometryAttributeValidator > checks very large vertex counts using metadata only (3 assertions)
+PASS GeometryAttributeValidator > BufferGeometryLoader can opt into strict validation while preserving default parsing (8 assertions)
+PASS GeometryAttributeValidator > BufferGeometryLoader load reports rejected geometry through error observers (4 assertions)
+
+8/8 QUnit-style tests passed

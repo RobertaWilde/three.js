@@ -48,6 +48,16 @@ export { TextureLoader } from './loaders/TextureLoader.js';
 export { ObjectLoader } from './loaders/ObjectLoader.js';
 export { MaterialLoader } from './loaders/MaterialLoader.js';
 export { BufferGeometryLoader } from './loaders/BufferGeometryLoader.js';
+export {
+	GeometryValidationStatus,
+	GeometryValidationCode,
+	GeometryAttributeValidationError,
+	GeometryAttributeValidator,
+	geometryAttributeValidator,
+	validateGeometryAttributes,
+	assertValidGeometryAttributes,
+	validateGeometryForLoading
+} from './loaders/GeometryAttributeValidator.js';
 export { DefaultLoadingManager, LoadingManager } from './loaders/LoadingManager.js';
 export { ImageLoader } from './loaders/ImageLoader.js';
 export { ImageBitmapLoader } from './loaders/ImageBitmapLoader.js';

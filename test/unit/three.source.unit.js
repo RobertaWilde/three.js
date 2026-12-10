@@ -143,6 +143,7 @@ import './src/lights/SpotLightShadow.tests.js';
 import './src/loaders/AnimationLoader.tests.js';
 import './src/loaders/AudioLoader.tests.js';
 import './src/loaders/BufferGeometryLoader.tests.js';
+import './src/loaders/GeometryAttributeValidator.tests.js';
 import './src/loaders/Cache.tests.js';
 import './src/loaders/CompressedTextureLoader.tests.js';
 import './src/loaders/CubeTextureLoader.tests.js';

@@ -1,0 +1,5 @@
+onError type: GeometryAttributeValidationError
+is validation error: true
+status: missing-normal
+manager itemError urls: 1 true
+LOADER_ERROR_PATH_PASS

@@ -1,0 +1,7 @@
+geometry_vertices=50000
+parse_iterations=100
+legacy_parse_median_ms=1.969
+validated_parse_median_ms=1.938
+parse_overhead_ratio=0.9843
+metadata_check_1m_vertices_median_ns=1130.0
+ratio_gate=1.10 result=PASS

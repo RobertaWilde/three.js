@@ -9,6 +9,7 @@ import { InterleavedBufferAttribute } from '../core/InterleavedBufferAttribute.j
 import { InterleavedBuffer } from '../core/InterleavedBuffer.js';
 import { InstancedInterleavedBuffer } from '../core/InstancedInterleavedBuffer.js';
 import { getTypedArray, error } from '../utils.js';
+import { validateGeometryAttributes, GeometryAttributeValidationError } from './GeometryAttributeValidator.js';
 
 /**
  * Class for loading geometries. The files are internally
@@ -35,6 +36,33 @@ class BufferGeometryLoader extends Loader {
 	constructor( manager ) {
 
 		super( manager );
+
+		/**
+		 * Optional validation policy passed to {@link validateGeometryAttributes}
+		 * before a parsed geometry is returned. `null` preserves the legacy
+		 * parser behavior.
+		 *
+		 * @type {Object|null}
+		 * @default null
+		 */
+		this.geometryValidation = null;
+
+	}
+
+	/**
+	 * Enables or disables post-parse geometry attribute validation.
+	 *
+	 * Pass an options object for the default mesh policy (position, normal, and
+	 * UV are required and all counts must match), `true` for the default policy,
+	 * or `null`/`false` to disable validation.
+	 *
+	 * @param {Object|boolean|null} options - Validation options or `false` to disable.
+	 * @return {BufferGeometryLoader} A reference to this loader.
+	 */
+	setGeometryValidation( options ) {
+
+		this.geometryValidation = options === true ? {} : ( options || null );
+		return this;
 
 	}
 
@@ -272,6 +300,18 @@ class BufferGeometryLoader extends Loader {
 
 		if ( json.name ) geometry.name = json.name;
 		if ( json.userData ) geometry.userData = json.userData;
+
+		if ( this.geometryValidation !== null ) {
+
+			const validationResult = validateGeometryAttributes( geometry, this.geometryValidation );
+
+			if ( ! validationResult.valid ) {
+
+				throw new GeometryAttributeValidationError( validationResult );
+
+			}
+
+		}
 
 		return geometry;
 
